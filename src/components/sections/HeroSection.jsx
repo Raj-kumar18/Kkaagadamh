@@ -97,8 +97,7 @@ const HeroSection = () => {
 
   return (
     <section
-      className="relative w-full min-h-[100dvh] overflow-hidden flex flex-col"
-      style={{ background: 'var(--color-obsidian, #0D0D0D)' }}
+      className="relative w-full min-h-[100dvh] overflow-hidden flex flex-col bg-[var(--color-obsidian)]"
     >
       {/* ── Background Video ── */}
       {!videoError && (
@@ -117,14 +116,28 @@ const HeroSection = () => {
         </div>
       )}
 
-      {/* ── Gradient Overlays ── */}
-      <div
-        className="absolute inset-0 z-[1] pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 60% at 70% 50%, rgba(232,101,10,0.07) 0%, transparent 70%), radial-gradient(circle at center, transparent 0%, #0D0D0D 85%)',
-        }}
-      />
+      {/* ── Gradient Spotlights ── */}
+      <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
+        <motion.div
+          animate={{ x: [0, 50, 0], y: [0, 30, 0], scale: [1, 1.15, 1] }}
+          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-[15%] -left-[10%] w-[60vw] h-[60vw] rounded-full blur-[120px]"
+          style={{ background: 'var(--color-copper-hot)', opacity: 0.15 }}
+        />
+        <motion.div
+          animate={{ x: [0, -40, 0], y: [0, -50, 0], scale: [1, 1.2, 1] }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+          className="absolute top-[30%] -right-[10%] w-[50vw] h-[50vw] rounded-full blur-[120px]"
+          style={{ background: 'var(--color-phosphor)', opacity: 0.12 }}
+        />
+        {/* Vignette Overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(circle at center, transparent 20%, var(--color-obsidian) 95%)',
+          }}
+        />
+      </div>
 
       {/* ── Main Content ── */}
       <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 pb-28">
@@ -157,9 +170,8 @@ const HeroSection = () => {
 
               {/* Headline */}
               <h1
-                className="font-display font-extrabold leading-[0.92] tracking-tight mb-6"
+                className="font-display font-extrabold leading-[0.92] tracking-tight mb-6 text-[var(--color-white-off)]"
                 style={{
-                  color: '#F0EDE8',
                   fontSize: 'clamp(36px, 6vw, 82px)',
                   perspective: '800px',
                 }}
@@ -178,9 +190,8 @@ const HeroSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="font-body leading-relaxed mb-10 max-w-lg"
+                className="font-body leading-relaxed mb-10 max-w-lg text-[var(--color-text-secondary)]"
                 style={{
-                  color: '#8A8A8A',
                   fontSize: 'clamp(15px, 1.8vw, 18px)',
                 }}
               >
@@ -224,18 +235,7 @@ const HeroSection = () => {
                 {/* Secondary CTA */}
                 <MagneticButton
                   href="#factory-tour"
-                  className="group relative overflow-hidden px-8 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer transition-all duration-300 hover:scale-[1.03] flex items-center justify-center gap-2 whitespace-nowrap"
-                  style={{
-                    color: '#F0EDE8',
-                    border: '1px solid #2A2A2A',
-                    background: 'transparent',
-                  }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.background = '#1C1C1C')
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.background = 'transparent')
-                  }
+                  className="group relative overflow-hidden px-8 py-4 rounded-full font-bold text-base sm:text-lg cursor-pointer transition-all duration-300 hover:scale-[1.03] flex items-center justify-center gap-2 whitespace-nowrap text-[var(--color-white-off)] border border-[var(--color-border)] bg-transparent hover:bg-[var(--color-charcoal)]"
                 >
                   <span>Watch Factory Tour</span>
                   <span>▶</span>
@@ -253,12 +253,7 @@ const HeroSection = () => {
                   (badge, i) => (
                     <span
                       key={i}
-                      className="text-xs font-mono uppercase tracking-wider px-3 py-1.5 rounded-full"
-                      style={{
-                        color: '#8A8A8A',
-                        border: '1px solid #2A2A2A',
-                        background: '#141414',
-                      }}
+                      className="text-xs font-mono uppercase tracking-wider px-3 py-1.5 rounded-full text-[var(--color-text-secondary)] border border-[var(--color-border)] bg-[var(--color-carbon)]"
                     >
                       {badge}
                     </span>
@@ -288,9 +283,8 @@ const HeroSection = () => {
               <motion.div
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
-                className="relative z-10 rounded-2xl overflow-hidden w-full max-w-[520px]"
+                className="relative z-10 rounded-2xl overflow-hidden w-full max-w-[520px] border border-[var(--color-border)]"
                 style={{
-                  border: '1px solid #2A2A2A',
                   boxShadow:
                     '0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(232,101,10,0.1)',
                   aspectRatio: '4/5',
@@ -307,12 +301,11 @@ const HeroSection = () => {
                       'linear-gradient(135deg, #141414, #1C1C1C)';
                   }}
                 />
-                {/* Image overlay gradient */}
                 <div
                   className="absolute inset-0 pointer-events-none"
                   style={{
                     background:
-                      'linear-gradient(to top, rgba(13,13,13,0.7) 0%, transparent 50%)',
+                      'linear-gradient(to top, var(--color-obsidian) 0%, transparent 70%)',
                   }}
                 />
 
@@ -321,12 +314,10 @@ const HeroSection = () => {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 1.8, duration: 0.6 }}
-                  className="absolute top-4 right-4 px-3 py-2 rounded-xl font-mono text-xs"
+                  className="absolute top-4 right-4 px-3 py-2 rounded-xl font-mono text-xs border border-[var(--color-copper-hot)]/40 text-[var(--color-copper-hot)]"
                   style={{
-                    background: 'rgba(13,13,13,0.85)',
+                    background: 'color-mix(in srgb, var(--color-carbon) 85%, transparent)',
                     backdropFilter: 'blur(12px)',
-                    border: '1px solid rgba(232,101,10,0.3)',
-                    color: '#E8650A',
                   }}
                 >
                   140–350 GSM · Food-Grade PE
@@ -337,12 +328,10 @@ const HeroSection = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 2, duration: 0.6 }}
-                  className="absolute bottom-4 left-4 px-3 py-2 rounded-xl font-mono text-xs"
+                  className="absolute bottom-4 left-4 px-3 py-2 rounded-xl font-mono text-xs border border-[#00E5B0]/40 text-[#00E5B0]"
                   style={{
-                    background: 'rgba(13,13,13,0.85)',
+                    background: 'color-mix(in srgb, var(--color-carbon) 85%, transparent)',
                     backdropFilter: 'blur(12px)',
-                    border: '1px solid rgba(0,229,176,0.3)',
-                    color: '#00E5B0',
                   }}
                 >
                   ● 150,000+ kg / month capacity
@@ -359,11 +348,10 @@ const HeroSection = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.8, duration: 0.7 }}
-        className="absolute bottom-0 left-0 w-full z-20"
+        className="absolute bottom-0 left-0 w-full z-20 border-t border-[var(--color-border)]"
         style={{
-          background: 'rgba(20,20,20,0.85)',
+          background: 'color-mix(in srgb, var(--color-carbon) 85%, transparent)',
           backdropFilter: 'blur(16px)',
-          borderTop: '1px solid #2A2A2A',
         }}
       >
         {/* Top accent line */}
@@ -388,8 +376,7 @@ const HeroSection = () => {
                     {suffix}
                   </span>
                   <span
-                    className="font-body text-[10px] sm:text-xs lg:text-sm uppercase tracking-wider"
-                    style={{ color: '#8A8A8A' }}
+                    className="font-body text-[10px] sm:text-xs lg:text-sm uppercase tracking-wider text-[var(--color-text-secondary)]"
                   >
                     {label}
                   </span>
@@ -416,8 +403,7 @@ const HeroSection = () => {
         transition={{ delay: 2.5, duration: 1 }}
       >
         <span
-          className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em]"
-          style={{ color: '#4A4A4A' }}
+          className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-secondary)]"
         >
           Scroll to Explore
         </span>
@@ -425,7 +411,7 @@ const HeroSection = () => {
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
           className="w-[1px] h-6 sm:h-8"
-          style={{ background: 'linear-gradient(to bottom, #4A4A4A, transparent)' }}
+          style={{ background: 'linear-gradient(to bottom, var(--color-text-secondary), transparent)' }}
         />
       </motion.div>
     </section>

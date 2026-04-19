@@ -30,12 +30,12 @@ const ProductShowcase = () => {
             Our Product <span className="text-[var(--color-copper-hot)]">Range.</span>
           </h2>
 
-          <div className="flex flex-wrap gap-2 mt-8 md:mt-0">
+          <div className="flex overflow-x-auto sm:flex-wrap gap-2 mt-8 md:mt-0 pb-2 sm:pb-0 -mx-6 px-6 sm:mx-0 sm:px-0 w-[calc(100%+3rem)] sm:w-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
             {filters.map(filter => (
               <button
                 key={filter}
                 onClick={() => setFilter(filter)}
-                className={`px-5 py-2 rounded-full font-body font-medium transition-colors border ${activeFilter === filter ? 'bg-[var(--color-copper-hot)] border-[var(--color-copper-hot)] text-[var(--color-white-off)]' : 'bg-transparent border-[var(--color-smoke)] text-[var(--color-grey-mid)] hover:border-[var(--color-phosphor)]'}`}
+                className={`flex-shrink-0 px-5 py-2 rounded-full font-body font-medium transition-colors border ${activeFilter === filter ? 'bg-[var(--color-copper-hot)] border-[var(--color-copper-hot)] text-[var(--color-white-off)]' : 'bg-transparent border-[var(--color-smoke)] text-[var(--color-grey-mid)] hover:border-[var(--color-phosphor)]'}`}
               >
                 {filter}
               </button>
