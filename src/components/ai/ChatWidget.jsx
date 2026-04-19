@@ -142,27 +142,14 @@ const ChatWidget = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-              className="fixed inset-x-0 bottom-0 z-[100] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl sm:inset-auto sm:bottom-8 sm:right-8 sm:left-auto"
+              className="fixed inset-x-0 bottom-0 z-[100] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl sm:inset-auto sm:bottom-8 sm:right-8 sm:left-auto w-full h-[85dvh] sm:w-[420px] sm:h-[680px] shadow-[0_-10px_40px_rgba(0,0,0,0.15)] sm:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)]"
               style={{
-                width: '100%',
-                maxWidth: '100vw',
-                height: '85dvh',
                 background: colors.bg,
                 border: `1px solid ${colors.border}`,
-                boxShadow: '0 -10px 40px rgba(0,0,0,0.15)',
                 color: colors.text,
               }}
             >
-              <style>{`
-                @media (min-width: 640px) {
-                  .responsive-chat {
-                    width: clamp(380px, 30vw, 420px) !important;
-                    height: clamp(550px, 80vh, 720px) !important;
-                    box-shadow: 0 20px 60px -15px rgba(0,0,0,0.3) !important;
-                  }
-                }
-              `}</style>
-              <div className="responsive-chat absolute inset-0 sm:relative sm:inset-auto flex flex-col h-full w-full">
+              <div className="flex flex-col h-full w-full relative">
                 {/* Header - Touch-friendly */}
                 <div
                   className="shrink-0 px-4 sm:px-6 py-4 border-b flex items-center justify-between gap-3 bg-[var(--color-bg-secondary)]"
